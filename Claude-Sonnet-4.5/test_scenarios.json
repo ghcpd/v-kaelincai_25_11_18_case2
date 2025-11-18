@@ -1,0 +1,475 @@
+{
+  "scenarios": [
+    {
+      "id": "scenario_1",
+      "name": "Normal Image Upload - JPG",
+      "type": "normal",
+      "description": "User uploads a valid JPG image and views it",
+      "projectA": {
+        "initialState": {
+          "uploadButtonVisible": true,
+          "imageDisplayed": false,
+          "errorMessage": null
+        },
+        "userActions": [
+          {
+            "action": "upload",
+            "fileType": "image/jpeg",
+            "fileName": "test-image.jpg",
+            "fileSize": 50000
+          }
+        ],
+        "expectedOutput": {
+          "uploadSuccess": true,
+          "imageDisplayed": true,
+          "imageVisible": true,
+          "errorMessage": null
+        }
+      },
+      "projectB": {
+        "initialState": {
+          "uploadButtonVisible": true,
+          "imageDisplayed": false,
+          "viewMode": null,
+          "loadingState": false
+        },
+        "userActions": [
+          {
+            "action": "upload",
+            "fileType": "image/jpeg",
+            "fileName": "test-image.jpg",
+            "fileSize": 50000
+          },
+          {
+            "action": "waitForEnhancement",
+            "maxWaitMs": 5000
+          },
+          {
+            "action": "switchView",
+            "viewMode": "original"
+          },
+          {
+            "action": "switchView",
+            "viewMode": "enhanced"
+          },
+          {
+            "action": "switchView",
+            "viewMode": "comparison"
+          }
+        ],
+        "expectedOutput": {
+          "uploadSuccess": true,
+          "enhancementCompleted": true,
+          "originalImageVisible": true,
+          "enhancedImageVisible": true,
+          "comparisonViewWorking": true,
+          "viewSwitchingWorks": true,
+          "loadingIndicatorShown": true,
+          "errorMessage": null
+        }
+      }
+    },
+    {
+      "id": "scenario_2",
+      "name": "Normal Image Upload - PNG",
+      "type": "normal",
+      "description": "User uploads a valid PNG image with transparency",
+      "projectA": {
+        "initialState": {
+          "uploadButtonVisible": true,
+          "imageDisplayed": false
+        },
+        "userActions": [
+          {
+            "action": "upload",
+            "fileType": "image/png",
+            "fileName": "test-image.png",
+            "fileSize": 75000
+          }
+        ],
+        "expectedOutput": {
+          "uploadSuccess": true,
+          "imageDisplayed": true,
+          "imageVisible": true
+        }
+      },
+      "projectB": {
+        "initialState": {
+          "uploadButtonVisible": true,
+          "imageDisplayed": false
+        },
+        "userActions": [
+          {
+            "action": "upload",
+            "fileType": "image/png",
+            "fileName": "test-image.png",
+            "fileSize": 75000
+          },
+          {
+            "action": "waitForEnhancement",
+            "maxWaitMs": 5000
+          }
+        ],
+        "expectedOutput": {
+          "uploadSuccess": true,
+          "enhancementCompleted": true,
+          "originalImageVisible": true,
+          "enhancedImageVisible": true,
+          "allViewModesWork": true
+        }
+      }
+    },
+    {
+      "id": "scenario_3",
+      "name": "Invalid File Type Upload",
+      "type": "error-handling",
+      "description": "User attempts to upload a non-image file (txt, pdf, etc.)",
+      "projectA": {
+        "initialState": {
+          "uploadButtonVisible": true,
+          "imageDisplayed": false
+        },
+        "userActions": [
+          {
+            "action": "upload",
+            "fileType": "text/plain",
+            "fileName": "document.txt",
+            "fileSize": 1000
+          }
+        ],
+        "expectedOutput": {
+          "uploadSuccess": false,
+          "imageDisplayed": false,
+          "errorMessage": "Please upload a valid image file (JPG, PNG, GIF)",
+          "errorMessageVisible": true
+        }
+      },
+      "projectB": {
+        "initialState": {
+          "uploadButtonVisible": true,
+          "imageDisplayed": false
+        },
+        "userActions": [
+          {
+            "action": "upload",
+            "fileType": "application/pdf",
+            "fileName": "document.pdf",
+            "fileSize": 5000
+          }
+        ],
+        "expectedOutput": {
+          "uploadSuccess": false,
+          "imageDisplayed": false,
+          "errorMessage": "Please upload a valid image file",
+          "errorMessageVisible": true,
+          "retryOptionAvailable": true
+        }
+      }
+    },
+    {
+      "id": "scenario_4",
+      "name": "Oversized File Upload",
+      "type": "edge-case",
+      "description": "User uploads an image larger than 10MB",
+      "projectA": {
+        "initialState": {
+          "uploadButtonVisible": true,
+          "imageDisplayed": false
+        },
+        "userActions": [
+          {
+            "action": "upload",
+            "fileType": "image/jpeg",
+            "fileName": "large-image.jpg",
+            "fileSize": 12000000
+          }
+        ],
+        "expectedOutput": {
+          "uploadSuccess": false,
+          "imageDisplayed": false,
+          "errorMessage": "File size exceeds 10MB limit",
+          "errorMessageVisible": true
+        }
+      },
+      "projectB": {
+        "initialState": {
+          "uploadButtonVisible": true,
+          "imageDisplayed": false
+        },
+        "userActions": [
+          {
+            "action": "upload",
+            "fileType": "image/jpeg",
+            "fileName": "large-image.jpg",
+            "fileSize": 12000000
+          }
+        ],
+        "expectedOutput": {
+          "uploadSuccess": false,
+          "imageDisplayed": false,
+          "errorMessage": "File size exceeds 10MB",
+          "errorMessageVisible": true,
+          "retryOptionAvailable": true,
+          "clearInstructionsProvided": true
+        }
+      }
+    },
+    {
+      "id": "scenario_5",
+      "name": "Weak Network / Enhancement Delay",
+      "type": "edge-case",
+      "description": "Simulates slow network - enhancement takes longer than expected",
+      "projectA": {
+        "initialState": {
+          "uploadButtonVisible": true,
+          "imageDisplayed": false
+        },
+        "userActions": [
+          {
+            "action": "upload",
+            "fileType": "image/jpeg",
+            "fileName": "test-image.jpg",
+            "fileSize": 50000
+          }
+        ],
+        "expectedOutput": {
+          "uploadSuccess": true,
+          "imageDisplayed": true,
+          "note": "No enhancement in Project A, just displays original"
+        }
+      },
+      "projectB": {
+        "initialState": {
+          "uploadButtonVisible": true,
+          "imageDisplayed": false
+        },
+        "userActions": [
+          {
+            "action": "upload",
+            "fileType": "image/jpeg",
+            "fileName": "test-image.jpg",
+            "fileSize": 50000,
+            "simulateDelay": true,
+            "delayMs": 3000
+          },
+          {
+            "action": "waitForEnhancement",
+            "maxWaitMs": 8000
+          }
+        ],
+        "expectedOutput": {
+          "uploadSuccess": true,
+          "loadingIndicatorShown": true,
+          "loadingDuration": ">2000ms",
+          "enhancementCompleted": true,
+          "originalImageVisible": true,
+          "enhancedImageVisible": true
+        }
+      }
+    },
+    {
+      "id": "scenario_6",
+      "name": "Enhancement Failure and Retry",
+      "type": "error-handling",
+      "description": "Enhancement process fails, user retries successfully",
+      "projectA": {
+        "initialState": {
+          "uploadButtonVisible": true,
+          "imageDisplayed": false
+        },
+        "userActions": [
+          {
+            "action": "upload",
+            "fileType": "image/jpeg",
+            "fileName": "test-image.jpg",
+            "fileSize": 50000
+          }
+        ],
+        "expectedOutput": {
+          "uploadSuccess": true,
+          "imageDisplayed": true,
+          "note": "No enhancement feature in Project A"
+        }
+      },
+      "projectB": {
+        "initialState": {
+          "uploadButtonVisible": true,
+          "imageDisplayed": false
+        },
+        "userActions": [
+          {
+            "action": "upload",
+            "fileType": "image/jpeg",
+            "fileName": "test-image.jpg",
+            "fileSize": 50000,
+            "simulateEnhancementFailure": true
+          },
+          {
+            "action": "waitForEnhancement",
+            "maxWaitMs": 5000
+          },
+          {
+            "action": "clickRetry"
+          },
+          {
+            "action": "waitForEnhancement",
+            "maxWaitMs": 5000
+          }
+        ],
+        "expectedOutput": {
+          "uploadSuccess": true,
+          "firstEnhancementFailed": true,
+          "errorMessageShown": true,
+          "retryButtonVisible": true,
+          "retrySuccess": true,
+          "enhancementCompleted": true,
+          "allViewModesWork": true
+        }
+      }
+    },
+    {
+      "id": "scenario_7",
+      "name": "Accessibility - Keyboard Navigation",
+      "type": "accessibility",
+      "description": "User navigates the interface using only keyboard (Tab, Enter, Arrow keys)",
+      "projectA": {
+        "initialState": {
+          "uploadButtonVisible": true,
+          "imageDisplayed": false
+        },
+        "userActions": [
+          {
+            "action": "keyboardNavigate",
+            "key": "Tab",
+            "expectedFocus": "uploadButton"
+          },
+          {
+            "action": "keyboardNavigate",
+            "key": "Enter",
+            "triggersFileDialog": true
+          }
+        ],
+        "expectedOutput": {
+          "uploadButtonFocusable": true,
+          "focusIndicatorVisible": true,
+          "keyboardAccessible": true,
+          "altTextPresent": false,
+          "ariaLabelsPresent": false
+        }
+      },
+      "projectB": {
+        "initialState": {
+          "uploadButtonVisible": true,
+          "imageDisplayed": false
+        },
+        "userActions": [
+          {
+            "action": "keyboardNavigate",
+            "key": "Tab",
+            "expectedFocus": "uploadButton"
+          },
+          {
+            "action": "upload",
+            "fileType": "image/jpeg",
+            "fileName": "test-image.jpg",
+            "fileSize": 50000
+          },
+          {
+            "action": "waitForEnhancement",
+            "maxWaitMs": 5000
+          },
+          {
+            "action": "keyboardNavigate",
+            "key": "Tab",
+            "expectedFocus": "viewModeButtons"
+          },
+          {
+            "action": "keyboardNavigate",
+            "key": "ArrowRight",
+            "switchesView": true
+          }
+        ],
+        "expectedOutput": {
+          "allControlsFocusable": true,
+          "focusIndicatorVisible": true,
+          "keyboardNavigationWorks": true,
+          "viewSwitchingViaKeyboard": true,
+          "altTextPresent": true,
+          "ariaLabelsPresent": true,
+          "semanticHTML": true
+        }
+      }
+    },
+    {
+      "id": "scenario_8",
+      "name": "Responsive Layout - Mobile View",
+      "type": "accessibility",
+      "description": "Test layout behavior on mobile viewport (375x667)",
+      "projectA": {
+        "initialState": {
+          "viewport": {
+            "width": 375,
+            "height": 667
+          },
+          "uploadButtonVisible": true
+        },
+        "userActions": [
+          {
+            "action": "upload",
+            "fileType": "image/jpeg",
+            "fileName": "test-image.jpg",
+            "fileSize": 50000
+          }
+        ],
+        "expectedOutput": {
+          "layoutResponsive": false,
+          "imageScaledProperly": false,
+          "overflowIssues": true,
+          "mobileOptimized": false
+        }
+      },
+      "projectB": {
+        "initialState": {
+          "viewport": {
+            "width": 375,
+            "height": 667
+          },
+          "uploadButtonVisible": true
+        },
+        "userActions": [
+          {
+            "action": "upload",
+            "fileType": "image/jpeg",
+            "fileName": "test-image.jpg",
+            "fileSize": 50000
+          },
+          {
+            "action": "waitForEnhancement",
+            "maxWaitMs": 5000
+          },
+          {
+            "action": "switchView",
+            "viewMode": "comparison"
+          }
+        ],
+        "expectedOutput": {
+          "layoutResponsive": true,
+          "imageScaledProperly": true,
+          "noOverflow": true,
+          "mobileOptimized": true,
+          "comparisonViewMobileOptimized": true,
+          "touchFriendlyControls": true
+        }
+      }
+    }
+  ],
+  "metadata": {
+    "version": "1.0.0",
+    "totalScenarios": 8,
+    "normalScenarios": 2,
+    "edgeCaseScenarios": 2,
+    "errorHandlingScenarios": 2,
+    "accessibilityScenarios": 2,
+    "description": "Comprehensive test scenarios for image enhancement UI/UX comparison between baseline and improved versions"
+  }
+}
