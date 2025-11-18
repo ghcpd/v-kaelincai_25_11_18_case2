@@ -1,0 +1,16 @@
+{
+  "name": "project-a-baseline-image-viewer",
+  "version": "1.0.0",
+  "description": "Baseline image upload and display panel",
+  "type": "module",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed"
+  },
+  "keywords": ["image", "upload", "baseline"],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@playwright/test": "^1.40.0"
+  }
+}

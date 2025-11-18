@@ -1,0 +1,16 @@
+{
+  "name": "project-b-improved-image-enhancement-panel",
+  "version": "1.0.0",
+  "description": "Improved image enhancement panel with A/B comparison",
+  "type": "module",
+  "scripts": {
+    "test": "playwright test",
+    "test:headed": "playwright test --headed"
+  },
+  "keywords": ["image", "enhancement", "comparison", "ui-ux"],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@playwright/test": "^1.40.0"
+  }
+}

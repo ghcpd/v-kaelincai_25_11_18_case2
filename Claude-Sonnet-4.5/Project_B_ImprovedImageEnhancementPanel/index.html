@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Enhancement Panel</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <h1>Image Enhancement Panel</h1>
+            <p class="subtitle">Upload, enhance, and compare your images</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Upload Panel -->
+            <section class="upload-panel" id="uploadPanel" aria-label="Upload Section">
+                <div class="upload-area" id="uploadArea">
+                    <svg class="upload-icon" width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="17 8 12 3 7 8"></polyline>
+                        <line x1="12" y1="3" x2="12" y2="15"></line>
+                    </svg>
+                    <h2>Upload Your Image</h2>
+                    <p class="upload-description">Drag and drop or click to select</p>
+                    <p class="upload-hint">Supports JPG, PNG, GIF (max 10MB)</p>
+                    <input type="file" id="fileInput" accept="image/*" aria-label="File upload input">
+                    <button class="btn btn-primary" id="uploadButton" aria-label="Select image to upload">
+                        Choose File
+                    </button>
+                </div>
+                
+                <!-- Error Message -->
+                <div class="message error-message" id="errorMessage" role="alert" aria-live="polite" style="display: none;">
+                    <svg class="message-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="15" y1="9" x2="9" y2="15"></line>
+                        <line x1="9" y1="9" x2="15" y2="15"></line>
+                    </svg>
+                    <div class="message-content">
+                        <p id="errorMessageText"></p>
+                        <button class="btn btn-small btn-secondary" id="retryButton" style="display: none;">Try Again</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Processing State -->
+            <section class="processing-panel" id="processingPanel" style="display: none;" aria-label="Processing Section">
+                <div class="loader" role="status" aria-label="Processing image">
+                    <div class="spinner"></div>
+                </div>
+                <p class="processing-text">Enhancing your image...</p>
+                <p class="processing-subtext">This may take a few moments</p>
+            </section>
+
+            <!-- Results Panel -->
+            <section class="results-panel" id="resultsPanel" style="display: none;" aria-label="Results Section">
+                <!-- Control Panel -->
+                <div class="control-panel">
+                    <h2>View Mode</h2>
+                    <div class="view-mode-selector" role="tablist" aria-label="Image view modes">
+                        <button class="view-btn active" data-mode="original" role="tab" aria-selected="true" aria-controls="imageDisplay">
+                            Original (A)
+                        </button>
+                        <button class="view-btn" data-mode="enhanced" role="tab" aria-selected="false" aria-controls="imageDisplay">
+                            Enhanced (B)
+                        </button>
+                        <button class="view-btn" data-mode="comparison" role="tab" aria-selected="false" aria-controls="imageDisplay">
+                            A | B Comparison
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Image Display Area -->
+                <div class="image-display-area" id="imageDisplay" role="tabpanel">
+                    <!-- Original View -->
+                    <div class="image-container view-original active" id="viewOriginal">
+                        <div class="image-label">Original Image (A)</div>
+                        <div class="image-wrapper">
+                            <img id="originalImage" src="" alt="Original uploaded image">
+                        </div>
+                    </div>
+
+                    <!-- Enhanced View -->
+                    <div class="image-container view-enhanced" id="viewEnhanced">
+                        <div class="image-label">Enhanced Image (B)</div>
+                        <div class="image-wrapper">
+                            <img id="enhancedImage" src="" alt="Enhanced version of uploaded image">
+                        </div>
+                    </div>
+
+                    <!-- Comparison View -->
+                    <div class="image-container view-comparison" id="viewComparison">
+                        <div class="comparison-wrapper">
+                            <div class="comparison-side">
+                                <div class="image-label">Original (A)</div>
+                                <div class="image-wrapper">
+                                    <img id="originalImageComp" src="" alt="Original image for comparison">
+                                </div>
+                            </div>
+                            <div class="comparison-divider" aria-hidden="true"></div>
+                            <div class="comparison-side">
+                                <div class="image-label">Enhanced (B)</div>
+                                <div class="image-wrapper">
+                                    <img id="enhancedImageComp" src="" alt="Enhanced image for comparison">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Actions -->
+                <div class="result-actions">
+                    <button class="btn btn-secondary" id="uploadNewButton" aria-label="Upload a new image">
+                        Upload New Image
+                    </button>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>Image Enhancement Demo • Press Tab to navigate • Press Enter to activate</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
