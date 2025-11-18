@@ -1,0 +1,377 @@
+{
+  "test_scenarios": [
+    {
+      "id": "scenario_1",
+      "name": "Standard Flow - View Original, Enhanced, and A/B Comparison",
+      "description": "User views original image, enhanced image, and enters A/B comparison mode",
+      "classification": "normal",
+      "initial_state": {
+        "original_image": "available",
+        "enhanced_image": "available",
+        "enhancement_state": "success",
+        "view_mode": "original"
+      },
+      "image_metadata": {
+        "resolution": "1920x1080",
+        "file_size": "2.4 MB",
+        "color_space": "sRGB"
+      },
+      "user_interactions": [
+        {
+          "step": 1,
+          "action": "load_page",
+          "description": "Load the image viewer page"
+        },
+        {
+          "step": 2,
+          "action": "view_original",
+          "description": "View original image (Image A)"
+        },
+        {
+          "step": 3,
+          "action": "switch_to_enhanced",
+          "description": "Switch to enhanced image view (Image B)"
+        },
+        {
+          "step": 4,
+          "action": "enter_comparison_mode",
+          "description": "Enter A/B comparison mode with slider"
+        },
+        {
+          "step": 5,
+          "action": "adjust_slider",
+          "description": "Drag slider to compare images"
+        }
+      ],
+      "expected_outcomes": {
+        "original_displayed": true,
+        "enhanced_displayed": true,
+        "comparison_mode_available": true,
+        "slider_functional": true,
+        "images_synced": true
+      }
+    },
+    {
+      "id": "scenario_2",
+      "name": "Enhancement-In-Progress Flow",
+      "description": "Image enhancement takes several seconds, UI shows loading indicator and disabled buttons",
+      "classification": "normal",
+      "initial_state": {
+        "original_image": "available",
+        "enhanced_image": "not_available",
+        "enhancement_state": "idle",
+        "view_mode": "original"
+      },
+      "image_metadata": {
+        "resolution": "1920x1080",
+        "file_size": "2.4 MB",
+        "color_space": "sRGB"
+      },
+      "user_interactions": [
+        {
+          "step": 1,
+          "action": "load_page",
+          "description": "Load the image viewer page"
+        },
+        {
+          "step": 2,
+          "action": "click_enhance_button",
+          "description": "Click 'Enhance Image' button"
+        },
+        {
+          "step": 3,
+          "action": "wait_processing",
+          "description": "Wait for processing (2-3 seconds)"
+        },
+        {
+          "step": 4,
+          "action": "verify_loading_state",
+          "description": "Verify loading indicator is visible"
+        },
+        {
+          "step": 5,
+          "action": "verify_buttons_disabled",
+          "description": "Verify view mode buttons are disabled during processing"
+        }
+      ],
+      "expected_outcomes": {
+        "loading_indicator_visible": true,
+        "buttons_disabled": true,
+        "processing_message_displayed": true,
+        "enhancement_completes": true
+      }
+    },
+    {
+      "id": "scenario_3",
+      "name": "Enhancement Failure - Retry Flow",
+      "description": "Simulate failed AI enhancement; expect retry UI and visible warning message",
+      "classification": "error-handling",
+      "initial_state": {
+        "original_image": "available",
+        "enhanced_image": "not_available",
+        "enhancement_state": "idle",
+        "view_mode": "original"
+      },
+      "image_metadata": {
+        "resolution": "1920x1080",
+        "file_size": "2.4 MB",
+        "color_space": "sRGB"
+      },
+      "simulated_enhancement_state": "failure",
+      "user_interactions": [
+        {
+          "step": 1,
+          "action": "load_page",
+          "description": "Load the image viewer page"
+        },
+        {
+          "step": 2,
+          "action": "click_enhance_button",
+          "description": "Click 'Enhance Image' button"
+        },
+        {
+          "step": 3,
+          "action": "wait_processing",
+          "description": "Wait for processing"
+        },
+        {
+          "step": 4,
+          "action": "verify_error_state",
+          "description": "Verify error message is displayed"
+        },
+        {
+          "step": 5,
+          "action": "verify_retry_button",
+          "description": "Verify retry button is available"
+        },
+        {
+          "step": 6,
+          "action": "click_retry",
+          "description": "Click retry button"
+        }
+      ],
+      "expected_outcomes": {
+        "error_message_visible": true,
+        "retry_button_available": true,
+        "warning_message_displayed": true,
+        "retry_functional": true
+      }
+    },
+    {
+      "id": "scenario_4",
+      "name": "Oversized Image Flow",
+      "description": "Large resolution image requires smooth zooming and proper layout handling",
+      "classification": "edge",
+      "initial_state": {
+        "original_image": "available",
+        "enhanced_image": "available",
+        "enhancement_state": "success",
+        "view_mode": "original"
+      },
+      "image_metadata": {
+        "resolution": "4096x2160",
+        "file_size": "12.8 MB",
+        "color_space": "sRGB"
+      },
+      "user_interactions": [
+        {
+          "step": 1,
+          "action": "load_page",
+          "description": "Load the image viewer page with large image"
+        },
+        {
+          "step": 2,
+          "action": "zoom_in",
+          "description": "Zoom in using mouse wheel"
+        },
+        {
+          "step": 3,
+          "action": "pan_image",
+          "description": "Pan the zoomed image"
+        },
+        {
+          "step": 4,
+          "action": "verify_smooth_interaction",
+          "description": "Verify zoom/pan remains smooth"
+        },
+        {
+          "step": 5,
+          "action": "reset_view",
+          "description": "Reset zoom and pan"
+        }
+      ],
+      "expected_outcomes": {
+        "large_image_loads": true,
+        "zoom_smooth": true,
+        "pan_smooth": true,
+        "layout_stable": true,
+        "performance_acceptable": true
+      }
+    },
+    {
+      "id": "scenario_5",
+      "name": "Accessibility - Keyboard Navigation",
+      "description": "User operates fully via keyboard; screen reader labels must be present",
+      "classification": "accessibility",
+      "initial_state": {
+        "original_image": "available",
+        "enhanced_image": "available",
+        "enhancement_state": "success",
+        "view_mode": "original"
+      },
+      "image_metadata": {
+        "resolution": "1920x1080",
+        "file_size": "2.4 MB",
+        "color_space": "sRGB"
+      },
+      "user_interactions": [
+        {
+          "step": 1,
+          "action": "load_page",
+          "description": "Load the image viewer page"
+        },
+        {
+          "step": 2,
+          "action": "tab_navigation",
+          "description": "Navigate using Tab key"
+        },
+        {
+          "step": 3,
+          "action": "verify_focus_states",
+          "description": "Verify focus indicators are visible"
+        },
+        {
+          "step": 4,
+          "action": "keyboard_switch_modes",
+          "description": "Switch view modes using keyboard"
+        },
+        {
+          "step": 5,
+          "action": "keyboard_slider_control",
+          "description": "Control comparison slider with arrow keys"
+        },
+        {
+          "step": 6,
+          "action": "verify_aria_labels",
+          "description": "Verify ARIA labels are present"
+        }
+      ],
+      "expected_outcomes": {
+        "keyboard_navigation_works": true,
+        "focus_states_visible": true,
+        "aria_labels_present": true,
+        "screen_reader_compatible": true,
+        "keyboard_slider_control": true
+      }
+    },
+    {
+      "id": "scenario_6",
+      "name": "Mobile Responsive Layout",
+      "description": "Responsive layout changes when viewport is narrow",
+      "classification": "edge",
+      "initial_state": {
+        "original_image": "available",
+        "enhanced_image": "available",
+        "enhancement_state": "success",
+        "view_mode": "original",
+        "viewport_width": "375px"
+      },
+      "image_metadata": {
+        "resolution": "1920x1080",
+        "file_size": "2.4 MB",
+        "color_space": "sRGB"
+      },
+      "user_interactions": [
+        {
+          "step": 1,
+          "action": "load_page_mobile",
+          "description": "Load page with mobile viewport (375px)"
+        },
+        {
+          "step": 2,
+          "action": "verify_responsive_layout",
+          "description": "Verify layout adapts to narrow screen"
+        },
+        {
+          "step": 3,
+          "action": "verify_controls_accessible",
+          "description": "Verify all controls remain accessible"
+        },
+        {
+          "step": 4,
+          "action": "test_comparison_mode_mobile",
+          "description": "Test A/B comparison mode on mobile"
+        }
+      ],
+      "expected_outcomes": {
+        "layout_responsive": true,
+        "controls_accessible": true,
+        "metadata_readable": true,
+        "comparison_mode_works": true,
+        "no_horizontal_scroll": true
+      }
+    },
+    {
+      "id": "scenario_7",
+      "name": "Missing Enhanced Image Handling",
+      "description": "Viewer handles missing enhanced image gracefully",
+      "classification": "edge",
+      "initial_state": {
+        "original_image": "available",
+        "enhanced_image": "not_available",
+        "enhancement_state": "idle",
+        "view_mode": "original"
+      },
+      "image_metadata": {
+        "resolution": "1920x1080",
+        "file_size": "2.4 MB",
+        "color_space": "sRGB"
+      },
+      "user_interactions": [
+        {
+          "step": 1,
+          "action": "load_page",
+          "description": "Load page without enhanced image"
+        },
+        {
+          "step": 2,
+          "action": "attempt_switch_to_enhanced",
+          "description": "Attempt to switch to enhanced view"
+        },
+        {
+          "step": 3,
+          "action": "verify_enhanced_button_disabled",
+          "description": "Verify enhanced button is disabled"
+        },
+        {
+          "step": 4,
+          "action": "verify_comparison_button_disabled",
+          "description": "Verify comparison button is disabled"
+        },
+        {
+          "step": 5,
+          "action": "verify_helpful_message",
+          "description": "Verify helpful message is shown"
+        }
+      ],
+      "expected_outcomes": {
+        "enhanced_button_disabled": true,
+        "comparison_button_disabled": true,
+        "helpful_message_displayed": true,
+        "no_errors_thrown": true
+      }
+    }
+  ],
+  "metadata": {
+    "version": "1.0.0",
+    "created": "2024-01-01",
+    "total_scenarios": 7,
+    "classification_breakdown": {
+      "normal": 2,
+      "edge": 3,
+      "error-handling": 1,
+      "accessibility": 1
+    }
+  }
+}
+
