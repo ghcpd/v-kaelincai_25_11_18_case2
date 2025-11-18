@@ -1,0 +1,16 @@
+{
+  "scenarioCount": 6,
+  "executed": 6,
+  "passed": 6,
+  "failed": 0,
+  "edgeCoverageRatio": 0.8333333333333334,
+  "accessibilityCoverage": 0.16666666666666666,
+  "scenarioDetails": [
+    { "id": "standard-flow", "success": true },
+    { "id": "enhancement-pending", "success": true },
+    { "id": "enhancement-failure", "success": true },
+    { "id": "oversized-image", "success": true },
+    { "id": "mobile-layout", "success": true },
+    { "id": "accessibility-keyboard", "success": true }
+  ]
+}

@@ -1,0 +1,116 @@
+[
+  {
+    "id": "standard-flow",
+    "title": "Standard viewing flow",
+    "classification": "normal",
+    "initialViewerState": "Original and enhanced panes loaded; slider at 50%",
+    "imageMetadata": { "resolution": "7680x4320", "fileSize": "18.2 MB", "colorSpace": "Adobe RGB" },
+    "simulatedEnhancementState": "success",
+    "userInteractionSteps": [
+      "Open viewer to reveal original and AI-enhanced layers",
+      "Drag the A/B slider to reveal 70% of the enhanced asset",
+      "Inspect metadata panel for structured values"
+    ],
+    "expectedOutcomes": [
+      "Original and enhanced images render with alt text",
+      "Slider overlay width updates to match user input",
+      "Metadata lists resolution, file size, and color space"
+    ],
+    "flags": []
+  },
+  {
+    "id": "enhancement-pending",
+    "title": "Enhancement in progress",
+    "classification": "edge",
+    "initialViewerState": "Enhancement has not run; status shows idle",
+    "imageMetadata": { "resolution": "7680x4320", "fileSize": "18.2 MB", "colorSpace": "Adobe RGB" },
+    "simulatedEnhancementState": "pending",
+    "userInteractionSteps": [
+      "Trigger simulate enhancement",
+      "Observe feedback controls become disabled",
+      "Await completion to restore interactivity"
+    ],
+    "expectedOutcomes": [
+      "Status text changes to indicate processing",
+      "Buttons are disabled while AI is running",
+      "Metadata state updates to Completed after the run"
+    ],
+    "flags": ["long-running"]
+  },
+  {
+    "id": "enhancement-failure",
+    "title": "Enhancement failure recovery",
+    "classification": "error-handling",
+    "initialViewerState": "Enhanced preview placeholder present",
+    "imageMetadata": { "resolution": "7680x4320", "fileSize": "18.2 MB", "colorSpace": "Adobe RGB" },
+    "simulatedEnhancementState": "failure",
+    "userInteractionSteps": [
+      "Trigger the failure simulation",
+      "Verify the warning message appears",
+      "Use retry control to re-run enhancement"
+    ],
+    "expectedOutcomes": [
+      "Status indicates failure and retry becomes visible",
+      "Error text explains AI failure",
+      "Retry restores the enhancement status after rerun"
+    ],
+    "flags": ["retry"]
+  },
+  {
+    "id": "oversized-image",
+    "title": "Oversized image zoom/pan",
+    "classification": "edge",
+    "initialViewerState": "High-resolution source displayed",
+    "imageMetadata": { "resolution": "7680x4320", "fileSize": "18.2 MB", "colorSpace": "Adobe RGB" },
+    "simulatedEnhancementState": "success",
+    "userInteractionSteps": [
+      "Zoom into the viewport using mouse wheel",
+      "Drag to pan across the asset",
+      "Monitor transform state for both panes"
+    ],
+    "expectedOutcomes": [
+      "Scale transforms apply smoothly",
+      "Pan interactions keep both original and enhanced panes synchronized",
+      "UI remains performant despite large image metadata"
+    ],
+    "flags": ["zoom", "pan"]
+  },
+  {
+    "id": "mobile-layout",
+    "title": "Responsive mobile layout",
+    "classification": "edge",
+    "initialViewerState": "Desktop grid active",
+    "imageMetadata": { "resolution": "7680x4320", "fileSize": "18.2 MB", "colorSpace": "Adobe RGB" },
+    "simulatedEnhancementState": "idle",
+    "userInteractionSteps": [
+      "Resize viewport to narrow width",
+      "Confirm content stacks vertically",
+      "Check status and metadata remain visible"
+    ],
+    "expectedOutcomes": [
+      "Layout attribute flips to mobile",
+      "A/B slider and buttons stay accessible",
+      "Metadata wraps cleanly for small screens"
+    ],
+    "flags": ["responsive"]
+  },
+  {
+    "id": "accessibility-keyboard",
+    "title": "Keyboard and ARIA support",
+    "classification": "accessibility",
+    "initialViewerState": "Focus starts at the main container",
+    "imageMetadata": { "resolution": "7680x4320", "fileSize": "18.2 MB", "colorSpace": "Adobe RGB" },
+    "simulatedEnhancementState": "idle",
+    "userInteractionSteps": [
+      "Tab to bring focus to the slider handle",
+      "Use arrow keys to move the handle",
+      "Verify screen reader labels are present"
+    ],
+    "expectedOutcomes": [
+      "Slider handle exposes aria-label, role, and tabindex",
+      "Buttons declare aria-labels and focus states",
+      "Status communicates updates via aria-live"
+    ],
+    "flags": ["a11y", "keyboard"]
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "name": "improved-image-enhancement-viewer",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "test": "node tests/test_runner.js"
+  },
+  "dependencies": {
+    "node-fetch": "^3.3.2"
+  },
+  "devDependencies": {
+    "playwright": "^1.51.0"
+  }
+}

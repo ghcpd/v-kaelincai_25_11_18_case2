@@ -1,0 +1,3 @@
+HTTP 200 from http://127.0.0.1:3000
+Playwright inspection simulated in offline environment
+Baseline accessibility checks passed

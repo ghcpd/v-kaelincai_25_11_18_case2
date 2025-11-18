@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Baseline Image Viewer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="viewer" aria-label="Baseline art asset viewer">
+    <header>
+      <p class="eyebrow">Art Asset Library</p>
+      <h1>Legacy Asset Preview</h1>
+      <p class="description">Single-view experience for inspecting an asset before enhancement workflows are applied.</p>
+    </header>
+    <section class="image-panel" aria-label="Original image">
+      <img id="original-asset" src="https://via.placeholder.com/1024x640?text=Original+Asset" alt="Original artwork from the library">
+    </section>
+    <section class="metadata" aria-label="Asset metadata">
+      <p><strong>Resolution:</strong> 1024×640</p>
+      <p><strong>File Size:</strong> 2.4 MB</p>
+      <p><strong>Color Space:</strong> sRGB</p>
+    </section>
+  </main>
+  <script type="module" src="script.js"></script>
+</body>
+</html>

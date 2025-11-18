@@ -1,0 +1,16 @@
+{
+  "scenarioCount": 6,
+  "passed": 0,
+  "failed": 1,
+  "edgeCoverageRatio": 0.8333333333333334,
+  "accessibilityChecks": {
+    "labelChecks": false,
+    "keyboardSupport": true
+  },
+  "details": [
+    {
+      "name": "Baseline viewer validation",
+      "error": "fetch is not a function"
+    }
+  ]
+}

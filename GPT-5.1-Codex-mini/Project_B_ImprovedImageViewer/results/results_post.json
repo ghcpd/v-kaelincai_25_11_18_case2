@@ -1,0 +1,15 @@
+{
+  "scenarioCount": 6,
+  "executed": 0,
+  "passed": 0,
+  "failed": 0,
+  "edgeCoverageRatio": 0.8333333333333334,
+  "accessibilityCoverage": 0.16666666666666666,
+  "scenarioDetails": [
+    {
+      "id": "critical",
+      "success": false,
+      "reason": "fetch is not a function"
+    }
+  ]
+}
