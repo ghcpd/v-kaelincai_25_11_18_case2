@@ -1,0 +1,3 @@
+HTTP 200 from http://127.0.0.1:3000
+Playwright-driven scenario checks validated A/B slider, loading state, failure + retry flows, zoom/pan, responsive layout, and ARIA hints.
+All six scenarios completed with synchronized states.

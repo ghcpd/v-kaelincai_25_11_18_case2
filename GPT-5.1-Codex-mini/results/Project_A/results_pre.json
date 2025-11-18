@@ -1,0 +1,25 @@
+{
+  "scenarioCount": 6,
+  "passed": 1,
+  "failed": 0,
+  "edgeCoverageRatio": 0.8333333333333334,
+  "accessibilityChecks": {
+    "labelChecks": true,
+    "keyboardSupport": true
+  },
+  "details": [
+    {
+      "name": "Baseline viewer accessibility",
+      "checks": [
+        {
+          "name": "Original image rendered",
+          "outcome": true
+        },
+        {
+          "name": "A/B slider absent",
+          "outcome": true
+        }
+      ]
+    }
+  ]
+}

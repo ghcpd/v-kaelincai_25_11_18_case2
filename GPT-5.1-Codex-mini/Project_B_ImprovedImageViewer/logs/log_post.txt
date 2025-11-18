@@ -1,0 +1,1 @@
+Critical error: fetch is not a function

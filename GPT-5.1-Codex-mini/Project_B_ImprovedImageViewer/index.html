@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Improved Image Enhancement Viewer</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="viewer-root" data-layout-mode="desktop" aria-label="Image enhancement viewer">
+    <header>
+      <p class="eyebrow">Art Asset Library · Enhancement QA</p>
+      <h1>Image Enhancement Comparison Console</h1>
+      <p class="description">Track original assets, AI-enhanced results, and compare them side-by-side with live feedback.</p>
+    </header>
+
+    <section class="control-panel" aria-label="Enhancement controls">
+      <div class="status" role="status" aria-live="polite">
+        <span id="status-indicator" class="status-text">Ready for enhancement</span>
+        <span class="spinner" aria-hidden="true"></span>
+      </div>
+      <div class="control-buttons">
+        <button id="simulate-enhance" aria-label="Simulate a successful enhancement">Simulate enhancement</button>
+        <button id="simulate-failure" aria-label="Simulate an enhancement failure">Simulate failure</button>
+        <button id="retry-enhance" class="secondary" aria-label="Retry enhancement" hidden>Retry</button>
+      </div>
+    </section>
+
+    <section class="viewer-grid" aria-label="Original and enhanced previews">
+      <article class="pane" aria-label="Original asset pane">
+        <header>
+          <h2>Image A · Original</h2>
+          <p class="pane-hint">High-fidelity legacy asset</p>
+        </header>
+        <div class="image-frame" data-role="original">
+          <div class="image-wrapper" id="original-wrapper" tabindex="0" aria-label="Original photo" role="img">
+            <img id="image-original" src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1100&q=80" alt="Original training illustration">
+          </div>
+        </div>
+      </article>
+
+      <article class="pane" aria-label="Enhanced asset pane">
+        <header>
+          <h2>Image B · Enhanced</h2>
+          <p class="pane-hint">AI-restored version with refined details</p>
+        </header>
+        <div class="image-frame" data-role="enhanced">
+          <div class="image-wrapper" id="enhanced-wrapper" tabindex="0" aria-live="polite">
+            <img id="image-enhanced" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1100&q=80" alt="AI enhanced artwork">
+            <div class="enhancement-overlay" id="enhancement-overlay" role="status" aria-live="assertive">
+              <p><strong>Enhanced preview arriving soon.</strong></p>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="pane" aria-label="A/B comparison pane">
+        <header>
+          <h2>A/B comparison · Slider</h2>
+          <p class="pane-hint">Drag or use arrow keys to expose the enhanced result</p>
+        </header>
+        <div class="ab-panel" aria-label="A/B comparison slider" role="group">
+          <div class="ab-image-stack" id="ab-stack">
+            <img id="ab-original" src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=1100&q=80" alt="A/B original layer">
+            <div class="ab-overlay" id="ab-overlay">
+              <img id="ab-enhanced" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1100&q=80" alt="A/B enhanced layer">
+            </div>
+            <div class="ab-handle" id="ab-handle" role="slider" tabindex="0" aria-label="A/B slider handle" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"></div>
+          </div>
+          <input id="ab-range" type="range" min="0" max="100" value="50" aria-label="A/B comparison range">
+        </div>
+      </article>
+    </section>
+
+    <section class="metadata" aria-label="Asset metadata">
+      <div class="meta-row">
+        <span>Resolution</span>
+        <strong id="meta-resolution">7680 × 4320</strong>
+      </div>
+      <div class="meta-row">
+        <span>File Size</span>
+        <strong id="meta-size">18.2 MB</strong>
+      </div>
+      <div class="meta-row">
+        <span>Color Space</span>
+        <strong id="meta-color">Adobe RGB</strong>
+      </div>
+      <div class="meta-row">
+        <span>Processing State</span>
+        <strong id="meta-state">Idle</strong>
+      </div>
+    </section>
+
+    <section class="instructions" aria-live="polite">
+      <p>Use two-finger scroll, wheel, or grips to zoom; drag inside the panes to pan. Keyboard focus is highlighted, and the slider is reachable via Tab.</p>
+    </section>
+  </main>
+  <script type="module" src="script.js"></script>
+</body>
+</html>
